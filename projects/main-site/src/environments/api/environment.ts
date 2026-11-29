@@ -182,7 +182,7 @@ export const environment = {
     'User-Agent': 'node.js'
   },
   externalApiAnime: 'https://api.myanimelist.net/v2',
-  externalApiDorama: 'https://kuryana.vercel.app',
+  externalApiDorama: 'https://kuryana.tbdh.app',
   externalApiImage: 'https://api.imgbb.com/1/upload',
   externalApiInternetPositif: 'https://trustpositif.komdigi.go.id/rest_server/getrecordsname',
   torrent: {
