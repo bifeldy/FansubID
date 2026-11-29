@@ -1,0 +1,138 @@
+.dc-widget {
+    width: 100%;
+    background: #2b2d31;
+    color: #f2f3f5;
+    font-family: 'gg sans', 'Noto Sans', sans-serif;
+    border-radius: 8px;
+    padding: 16px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.dc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #3f4147;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+
+.dc-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.dc-count {
+    color: #23a55a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dc-members {
+    max-height: 192px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 4px;
+}
+
+.dc-members::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dc-members::-webkit-scrollbar-thumb {
+    background: #1a1b1e;
+    border-radius: 3px;
+}
+
+.dc-member-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dc-avatar-wrapper {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.dc-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.dc-status {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid #2b2d31;
+}
+
+.dc-status.online {
+    background-color: #23a55a;
+}
+
+.dc-status.idle {
+    background-color: #f0b232;
+}
+
+.dc-status.dnd {
+    background-color: #f23f43;
+}
+
+.dc-member-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.dc-username {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dc-game {
+    font-size: 11px;
+    color: #b5bac1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dc-join-btn {
+    display: block;
+    text-align: center;
+    background: #5865f2;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 4px;
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.dc-join-btn:hover {
+    background: #4752c4;
+}
+
+.dc-loading,
+.dc-error,
+.dc-empty {
+    font-size: 13px;
+    color: #b5bac1;
+    text-align: center;
+    padding: 20px 0;
+}

@@ -5,10 +5,45 @@
     </h2>
   </div>
   <div class="col-12">
-    <p class="gradient-border rgb-border mx-2 mb-2">
-      <a href="{{ discordUrl }}" target="_blank">
-        <img src="https://discord.com/api/guilds/{{ discordGuildId }}/widget.png?style=banner{{ GS.gridListBreakpoint }}" class="w-100" />
-      </a>
-    </p>
+    <div class="gradient-border rgb-border mx-2 mb-2">
+      <div class="dc-widget">
+        <div *ngIf="loading" class="dc-loading">Memuat widget Discord...</div>
+
+        <ng-container *ngIf="!loading && widgetData">
+          <div class="dc-header">
+            <strong class="dc-title">{{ widgetData.name }}</strong>
+            <span class="dc-count">{{ widgetData.presence_count }} Online</span>
+          </div>
+
+          <div class="dc-members" *ngIf="widgetData.members.length > 0; else emptyMembers">
+            <div class="dc-member-item" *ngFor="let member of widgetData.members; trackBy: trackByMemberId">
+              <div class="dc-avatar-wrapper">
+                <img [src]="member.avatar_url" [alt]="member.username" class="dc-avatar" />
+                <span class="dc-status" [ngClass]="member.status"></span>
+              </div>
+              <div class="dc-member-info">
+                <span class="dc-username">{{ member.username }}</span>
+                <span class="dc-game" *ngIf="member.game?.name">
+                  Playing {{ member.game?.name }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <ng-template #emptyMembers>
+            <p class="dc-empty">Tidak ada member online saat ini.</p>
+          </ng-template>
+
+          <a *ngIf="widgetData.instant_invite" [href]="widgetData.instant_invite" target="_blank"
+            rel="noopener noreferrer" class="dc-join-btn">
+            Join Discord
+          </a>
+        </ng-container>
+
+        <div *ngIf="!loading && error" class="dc-error">
+          Gagal memuat widget Discord.
+        </div>
+      </div>
+    </div>
   </div>
 </div>

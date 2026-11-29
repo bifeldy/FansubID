@@ -1,40 +1,55 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 
 import { environment } from '../../../../environments/app/environment';
 
 import { GlobalService } from '../../../_shared/services/global.service';
+import { ApiService } from '../../services/api.service';
 
 @Component({
   selector: 'app-banner-discord',
   templateUrl: './banner-discord.component.html',
   styleUrls: ['./banner-discord.component.css']
 })
-export class BannerDiscordComponent implements OnInit {
+export class BannerDiscordComponent implements OnInit, OnDestroy {
+
+  widgetData = null;
+  loading = true;
+  error = false;
+
+  subsDisc = null;
 
   constructor(
-    private gs: GlobalService
+    private gs: GlobalService,
+    private api: ApiService
   ) {
     if (this.gs.isBrowser) {
       //
     }
   }
 
-  get GS(): GlobalService {
-    return this.gs;
-  }
-
   ngOnInit(): void {
     if (this.gs.isBrowser) {
-      //
+      this.subsDisc = this.api
+        .getData(`https://discord.com/api/guilds/${environment.discord.guild_id}/widget.json`)
+        .subscribe({
+          next: (res) => {
+            this.widgetData = res;
+            this.loading = false;
+          },
+          error: () => {
+            this.error = true;
+            this.loading = false;
+          }
+        });
     }
   }
 
-  get discordUrl(): string {
-    return environment.discord.join_url;
+  ngOnDestroy(): void {
+    this.subsDisc?.unsubscribe();
   }
 
-  get discordGuildId(): string {
-    return environment.discord.guild_id;
+  trackByMemberId(index: number, member: any): string {
+    return member.id;
   }
 
 }
